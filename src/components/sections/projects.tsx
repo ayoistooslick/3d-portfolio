@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
@@ -31,7 +31,6 @@ const ProjectsSection = () => {
 };
 
 const ProjectCard = ({ project }: { project: Project }) => {
-  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <div className="flex items-center justify-center">
@@ -40,19 +39,17 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <div
             className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
             style={{ aspectRatio: "3/2" }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
           >
             {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
                 the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
-            <ScrollingPreview
-              src={project.src}
-              alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
-              isHovered={isHovered}
-            />
+            <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(120,120,120,0.28),transparent_45%),linear-gradient(135deg,#09090b,#20242c_55%,#09090b)] p-6 text-left transition-transform duration-500 group-hover:scale-[1.02]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">Selected work / 2026</span>
+              <div>
+                <span className="block font-display text-4xl font-bold tracking-tight text-white md:text-5xl">{project.title}</span>
+                <span className="mt-2 block max-w-[18rem] font-mono text-xs text-white/55">{project.category}</span>
+              </div>
+              <span className="absolute -right-8 -top-10 select-none font-display text-[12rem] font-black leading-none text-white/[0.035]">{project.title.slice(0, 1)}</span>
+            </div>
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
               <div className="flex flex-col h-full items-start justify-end p-4">
                 <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
