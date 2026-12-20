@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { TypographyH3, TypographyP } from "@/components/ui/typography";
+import { TypographyP } from "@/components/ui/typography";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
