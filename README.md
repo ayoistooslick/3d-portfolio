@@ -44,6 +44,7 @@ Open http://localhost:3000.
 
 | Variable | Required | Purpose |
 |---|---|---|
+| `NEXT_PUBLIC_CONTACT_FORM_ENABLED` | No | Set to `true` after configuring Resend; otherwise visitors get a direct email link. |
 | `RESEND_API_KEY` | For contact email | Sends contact form submissions through Resend. |
 | `PORTFOLIO_EMAIL_FROM` | No | Optional verified sender address for Resend. |
 | `NEXT_PUBLIC_WS_URL` | No | Enables optional realtime presence, cursors and chat. |
