@@ -151,3 +151,20 @@ export const EXPERIENCE: Experience[] = [
     ],
   },
 ];
+
+export const themeDisclaimers = {
+  light: [
+    "Light mode is on. Your retinas have been formally notified.",
+    "Switching to light mode. Sunglasses are optional, complaints are not.",
+    "A rare daylight sighting. Proceed with reasonable brightness.",
+    "Light mode activated. The dark theme has left the building.",
+    "A little brightness never hurt a stylesheet.",
+  ],
+  dark: [
+    "Back to dark mode. The pixels can relax now.",
+    "Dark mode restored. Sensible choice for late-night debugging.",
+    "The interface has returned to its natural habitat.",
+    "Less glare, more focus. Carry on.",
+    "Dark mode is back. Nobody tell the sun.",
+  ],
+};
