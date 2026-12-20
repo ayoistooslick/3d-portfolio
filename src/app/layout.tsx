@@ -37,21 +37,12 @@ export const metadata: Metadata = {
     title: config.title,
     description: config.description.short,
     url: config.site,
-    images: [
-      {
-        url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
-      },
-    ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: config.title,
     description: config.description.short,
-    images: [config.ogImg],
   },
   robots: {
     index: true,
@@ -71,7 +62,7 @@ const personJsonLd = {
     config.social.linkedin,
     config.social.twitter,
     config.social.instagram,
-  ],
+  ].filter(Boolean),
 };
 
 export default function RootLayout({
