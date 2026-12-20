@@ -37,7 +37,16 @@ const ContactSection = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ContactForm />
+            {process.env.NEXT_PUBLIC_CONTACT_FORM_ENABLED === "true" ? (
+              <ContactForm />
+            ) : (
+              <a
+                href={`mailto:${config.email}`}
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Email me directly
+              </a>
+            )}
           </CardContent>
         </Card>
       </div>
