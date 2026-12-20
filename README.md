@@ -45,6 +45,7 @@ Open http://localhost:3000.
 | Variable | Required | Purpose |
 |---|---|---|
 | `RESEND_API_KEY` | For contact email | Sends contact form submissions through Resend. |
+| `PORTFOLIO_EMAIL_FROM` | No | Optional verified sender address for Resend. |
 | `NEXT_PUBLIC_WS_URL` | No | Enables optional realtime presence, cursors and chat. |
 | `UMAMI_SITE_ID` | No | Enables Umami analytics. |
 | `UMAMI_DOMAIN` | No | Custom Umami script host. |
