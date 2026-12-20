@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20242c"/><stop offset="1" stop-color="#09090b"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="330" cy="70" r="130" fill="#ffffff" opacity=".035"/>
+  <path d="M44 305 160 70h42l116 235h-47l-25-55H116l-25 55z" fill="none" stroke="#f5f5f5" stroke-width="3" opacity=".18"/>
+  <text x="34" y="58" fill="#f5f5f5" font-family="Arial,sans-serif" font-size="12" letter-spacing="5" opacity=".55">AYOISTOOSLICK</text>
+  <text x="34" y="350" fill="#f5f5f5" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="2">PROJECTS</text>
+  <text x="36" y="374" fill="#f5f5f5" font-family="monospace" font-size="9" letter-spacing="2" opacity=".45">DEVELOPER / BUILDER</text>
+</svg>
