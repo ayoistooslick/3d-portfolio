@@ -9,7 +9,7 @@ const links: Link[] = [
   {
     title: 'About',
     href: '/#about',
-    thumbnail: '/assets/nav-link-previews/home.svg'
+    thumbnail: '/assets/nav-link-previews/about.svg'
   },
   {
     title: 'Skills',
@@ -34,7 +34,7 @@ const links: Link[] = [
   {
     title: 'Blogs',
     href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/projects.svg',
+    thumbnail: '/assets/nav-link-previews/blog.svg',
   },
   {
     title: 'Contact',
