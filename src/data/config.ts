@@ -24,7 +24,7 @@ const config = {
   author: "Ayodele Ayokunle David",
   tagline: "Developer building useful software and curious things for the web.",
   email: "davidayodele847@gmail.com",
-  site: "https://ayoistooslick-3d-portfolio.vercel.app",
+  site: "https://ayoistooslick-3d-portfolio-ayoistooslicks-projects.vercel.app",
   githubUsername: "ayoistooslick",
   githubRepo: "3d-portfolio",
   portfoliosHere: "https://github.com/ayoistooslick",
