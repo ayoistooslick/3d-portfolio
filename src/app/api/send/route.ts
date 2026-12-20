@@ -3,8 +3,6 @@ import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_MAX = 3;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -21,11 +19,15 @@ function isRateLimited(ip: string): boolean {
 }
 
 const Email = z.object({
-  fullName: z.string().min(2, "Full name is invalid!"),
-  email: z.string().email({ message: "Email is invalid!" }),
-  message: z.string().min(10, "Message is too short!"),
+  fullName: z.string().trim().min(2, "Full name is invalid!").max(120, "Name is too long!"),
+  email: z.string().trim().email({ message: "Email is invalid!" }).max(254, "Email is too long!"),
+  message: z.string().trim().min(10, "Message is too short!").max(5000, "Message is too long!"),
 });
 export async function POST(req: Request) {
+  if (!process.env.RESEND_API_KEY) {
+    return Response.json({ error: "The contact form is temporarily unavailable. Please email directly instead." }, { status: 503 });
+  }
+
   try {
     const ip = req.headers.get("x-forwarded-for") ?? "unknown";
     if (isRateLimited(ip)) {
@@ -41,8 +43,9 @@ export async function POST(req: Request) {
     if (!zodSuccess)
       return Response.json({ error: zodError?.message }, { status: 400 });
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
+      from: process.env.PORTFOLIO_EMAIL_FROM || "Portfolio Contact <onboarding@resend.dev>",
       to: [config.email],
       subject: "Contact me from portfolio",
       react: EmailTemplate({
@@ -58,6 +61,7 @@ export async function POST(req: Request) {
 
     return Response.json(resendData);
   } catch (error) {
-    return Response.json({ error }, { status: 500 });
+    console.error("Contact form error:", error);
+    return Response.json({ error: "Unable to send your message right now." }, { status: 500 });
   }
 }
