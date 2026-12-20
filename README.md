@@ -8,7 +8,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live:** https://ayoistooslick-3d-portfolio.vercel.app
+**Live:** https://ayoistooslick-3d-portfolio-ayoistooslicks-projects.vercel.app
 
 </div>
 
